@@ -1,0 +1,714 @@
+<title>Mapeo de Vendedores — Toluca</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+  :root {
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --surface-alt: #EEF1F4;
+    --border: #DBE0E6;
+    --text: #1A2029;
+    --text-muted: #5B6472;
+    --accent: #24578F;
+    --accent-hover: #1B4470;
+    --accent-contrast: #FFFFFF;
+    --success: #1F8A53;
+    --success-bg: #E5F5EC;
+    --focus-ring: rgba(36, 87, 143, 0.35);
+    --shadow: 0 1px 2px rgba(20, 24, 30, 0.06);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101317;
+      --surface: #181C22;
+      --surface-alt: #20252C;
+      --border: #2B313A;
+      --text: #E7EAED;
+      --text-muted: #99A2AD;
+      --accent: #5B9BD8;
+      --accent-hover: #7CB0E0;
+      --accent-contrast: #0B1520;
+      --success: #4CC183;
+      --success-bg: rgba(76, 193, 131, 0.14);
+      --focus-ring: rgba(91, 155, 216, 0.4);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101317; --surface: #181C22; --surface-alt: #20252C; --border: #2B313A;
+    --text: #E7EAED; --text-muted: #99A2AD; --accent: #5B9BD8; --accent-hover: #7CB0E0;
+    --accent-contrast: #0B1520; --success: #4CC183; --success-bg: rgba(76, 193, 131, 0.14);
+    --focus-ring: rgba(91, 155, 216, 0.4); --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #F5F6F8; --surface: #FFFFFF; --surface-alt: #EEF1F4; --border: #DBE0E6;
+    --text: #1A2029; --text-muted: #5B6472; --accent: #24578F; --accent-hover: #1B4470;
+    --accent-contrast: #FFFFFF; --success: #1F8A53; --success-bg: #E5F5EC;
+    --focus-ring: rgba(36, 87, 143, 0.35); --shadow: 0 1px 2px rgba(20, 24, 30, 0.06);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    padding: 20px 20px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 2px;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    margin: 0 0 14px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+    width: 0%;
+  }
+  .progress-count {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-ghost {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-ghost:active { background: var(--surface-alt); }
+  .btn-ghost:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+  main {
+    flex: 1;
+    padding: 6px 20px 12px;
+  }
+
+  .row-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .row-card.is-done {
+    border-color: var(--success);
+    background: linear-gradient(0deg, var(--success-bg), var(--success-bg)), var(--surface);
+  }
+
+  .row-index {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .row-sicas {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 2px 0 10px;
+    word-break: break-word;
+  }
+
+  .row-field {
+    position: relative;
+    display: flex;
+    gap: 8px;
+  }
+
+  input.row-input {
+    flex: 1;
+    width: 100%;
+    font-size: 0.98rem;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+  }
+  input.row-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  input.row-input::placeholder { color: var(--text-muted); }
+
+  .btn-same {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-same:active { background: var(--border); }
+
+  footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn-primary:active { background: var(--accent-hover); }
+  .btn-primary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+  .footer-hint {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 8px 0 0;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    max-width: 90%;
+    text-align: center;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill, .row-card, .toast { transition: none; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Mapeo de Vendedores — Toluca</h1>
+    <p class="subtitle">Para cada vendedor de SICAS, escribe o elige su nombre correcto. Cuando termines, descarga el Excel y reenvíalo por WhatsApp.</p>
+    <div class="status-row">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-count" id="progressCount">0/63</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn-ghost" id="btnFillSame" type="button">Marcar vacíos como iguales</button>
+      <button class="btn-ghost" id="btnReset" type="button">Reiniciar</button>
+    </div>
+  </header>
+
+  <main id="rowsContainer"></main>
+
+  <footer>
+    <button class="btn-primary" id="btnDownload" type="button">Descargar Excel</button>
+    <p class="footer-hint">Tus respuestas se guardan solas en este dispositivo mientras las llenas.</p>
+  </footer>
+</div>
+
+<datalist id="nombresList"></datalist>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var HEADER_A = "Vendedor SICAS";
+  var HEADER_B = "Vendedor Corregido";
+
+  var NOMBRES = [
+    "AGENCIAS  METEPEC",
+    "ALVAREZ ALVAREZ EUGENIO",
+    "ALVAREZ SERRANO DAVID",
+    "BARRUETA ALCANTARA MARIA ALEJANDRA",
+    "BRIANO GAMA WALTER URIEL",
+    "CARROUCHE RIVERA RAMON",
+    "CASTRO HERNANDEZ SERGIO",
+    "CHANG MUÑOZ ROSALIO",
+    "CHIMAL NUÑEZ MIGUEL ANGEL",
+    "COLIN MENDOZA MANUEL",
+    "CORIA SANCHEZ MARTHA ROSA",
+    "CRESPO ALARCON MANUEL",
+    "DE LA LUZ AVALOS MARIA GUADALUPE",
+    "DELGADO SILVA BLANCA",
+    "ESCOBAR SANCHEZ JORGE LUIS",
+    "ESPINO ROBLEDO JOSE LUIS",
+    "ESPINO ROBLEDO JOSE LUIS - 2",
+    "ESQUIVEL ASCENCIO RIGOBERTO",
+    "ESQUIVEL VELAZQUEZ REYNA",
+    "FUENTES AGUILAR RODRIGO",
+    "GOMEZ CARBAJAL SONIA",
+    "GOMEZ GALLEGOS ARELY",
+    "GOMEZ RAMOS JOSE LUIS",
+    "GOMEZ RODRIGUEZ HECTOR",
+    "GONZALEZ DAVILA EDGAR",
+    "GUTIERREZ JERONIMO MARIA ELENA",
+    "HERNANDEZ DIAZ ALBERTO",
+    "HERNANDEZ LEON ERENDIRA",
+    "HERRERA JUAREZ DAVID",
+    "LARA MONDRAGON LUIS ALBERTO",
+    "MARTINEZ GONZALEZ OSVALDO",
+    "MENDEZ HERNANDEZ OSCAR",
+    "MENDOZA GARDUÑO GERMAN",
+    "MIRANDA TORALES LUZ MARIA",
+    "MORALES GARCIA ANGEL",
+    "MUCIÑO MACIAS MAURICIO",
+    "NAVARRO MARQUEZ ALFONSO",
+    "NORMAN SALAZAR JIMSEN IVAN",
+    "NUÑEZ MONDRAGON BLANCA",
+    "PALIZADA HERNANDEZ MALU JACQUELINE",
+    "PEREZ GARCIA ENRIQUE",
+    "PEREZ GARCIA MANUEL",
+    "PEREZ REYES MIRIAM",
+    "RAMOS MORONES MAURICIO",
+    "RAMOS NORIEGA MARCO ANTONIO",
+    "RAMOS NORIEGA MARCO ANTONIO- MARR",
+    "RAMOS NORIEGA MARCO ANTONIO- MARR 2",
+    "RAMOS NORIEGA MARCO ANTONIO-2",
+    "RAMOS NORIEGA MARCO ANTONIO-3",
+    "RAMOS NORIEGA MARCO ANTONIO-QRO",
+    "RAMOS NORIEGA MARCO ANTONIO-QRO2",
+    "RAMOS ROMO ANA LAURA",
+    "RAMOS ROMO MARCO ANTONIO",
+    "RAMOS ROMO MARIA JOSE - 2",
+    "REYES COLIN RICARDO",
+    "REYES GUTIERREZ JOSE",
+    "ROBLES ROMERO ALBERTO",
+    "ROMO GARCIA SANTIAGO LUIS",
+    "SANCHEZ BARRANCO JUAN CARLOS",
+    "SANDOVAL MILLAN LAURA ORALIA",
+    "TIRADO CAMACHO JAVIER",
+    "VALDEZ RAUL",
+    "ZAMUDIO PERALTA ERICK"
+  ];
+
+  var STORAGE_KEY = "mapeoVendedoresToluca_v1";
+
+  // ---------- persistence ----------
+  function loadAnswers() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveAnswers(answers) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); } catch (e) {}
+  }
+
+  var answers = loadAnswers();
+
+  // ---------- build datalist ----------
+  var datalistEl = document.getElementById("nombresList");
+  NOMBRES.forEach(function (n) {
+    var opt = document.createElement("option");
+    opt.value = n;
+    datalistEl.appendChild(opt);
+  });
+
+  // ---------- build rows ----------
+  var container = document.getElementById("rowsContainer");
+  var inputs = [];
+
+  NOMBRES.forEach(function (nombre, i) {
+    var card = document.createElement("div");
+    card.className = "row-card";
+
+    var idx = document.createElement("div");
+    idx.className = "row-index";
+    idx.textContent = "Vendedor " + (i + 1) + " de " + NOMBRES.length;
+    card.appendChild(idx);
+
+    var sicas = document.createElement("div");
+    sicas.className = "row-sicas";
+    sicas.textContent = nombre;
+    card.appendChild(sicas);
+
+    var field = document.createElement("div");
+    field.className = "row-field";
+
+    var input = document.createElement("input");
+    input.className = "row-input";
+    input.type = "text";
+    input.setAttribute("list", "nombresList");
+    input.placeholder = "Nombre correcto…";
+    input.autocomplete = "off";
+    input.value = answers[nombre] || "";
+    input.dataset.sicas = nombre;
+
+    var same = document.createElement("button");
+    same.type = "button";
+    same.className = "btn-same";
+    same.textContent = "Igual";
+    same.title = "Usar el mismo nombre";
+    same.addEventListener("click", function () {
+      input.value = nombre;
+      handleChange(input, card);
+      input.focus();
+    });
+
+    field.appendChild(input);
+    field.appendChild(same);
+    card.appendChild(field);
+    container.appendChild(card);
+
+    input.addEventListener("input", function () { handleChange(input, card); });
+
+    if (input.value.trim()) card.classList.add("is-done");
+
+    inputs.push({ input: input, card: card, sicas: nombre });
+  });
+
+  function handleChange(input, card) {
+    var val = input.value;
+    if (val.trim()) {
+      answers[input.dataset.sicas] = val;
+      card.classList.add("is-done");
+    } else {
+      delete answers[input.dataset.sicas];
+      card.classList.remove("is-done");
+    }
+    saveAnswers(answers);
+    updateProgress();
+  }
+
+  // ---------- progress ----------
+  var progressFill = document.getElementById("progressFill");
+  var progressCount = document.getElementById("progressCount");
+
+  function updateProgress() {
+    var done = inputs.filter(function (r) { return r.input.value.trim(); }).length;
+    var total = inputs.length;
+    progressFill.style.width = (total ? (done / total * 100) : 0) + "%";
+    progressCount.textContent = done + "/" + total;
+  }
+  updateProgress();
+
+  // ---------- toolbar ----------
+  document.getElementById("btnFillSame").addEventListener("click", function () {
+    inputs.forEach(function (r) {
+      if (!r.input.value.trim()) {
+        r.input.value = r.sicas;
+        handleChange(r.input, r.card);
+      }
+    });
+    showToast("Se completaron los vacíos con el mismo nombre.");
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    if (!confirm("¿Borrar todas las respuestas de este formulario en este dispositivo?")) return;
+    answers = {};
+    saveAnswers(answers);
+    inputs.forEach(function (r) {
+      r.input.value = "";
+      r.card.classList.remove("is-done");
+    });
+    updateProgress();
+  });
+
+  // ---------- toast ----------
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
+  }
+
+  // ================= XLSX GENERATION (pure JS, no dependencies) =================
+
+  var crc32Table = null;
+  function crc32(bytes) {
+    if (!crc32Table) {
+      crc32Table = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        crc32Table[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) {
+      crc = crc32Table[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function dosDateTime(date) {
+    var time = ((date.getHours() & 0x1F) << 11) | ((date.getMinutes() & 0x3F) << 5) | ((date.getSeconds() >> 1) & 0x1F);
+    var yr = date.getFullYear() - 1980;
+    var dt = ((yr & 0x7F) << 9) | (((date.getMonth() + 1) & 0xF) << 5) | (date.getDate() & 0x1F);
+    return { time: time & 0xFFFF, date: dt & 0xFFFF };
+  }
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function buildZip(files) {
+    var enc = new TextEncoder();
+    var now = new Date();
+    var dt = dosDateTime(now);
+    var time = dt.time, date = dt.date;
+    var chunks = [];
+    var centralChunks = [];
+    var offset = 0;
+
+    files.forEach(function (f) {
+      var nameBytes = enc.encode(f.name);
+      var data = f.data;
+      var crc = crc32(data);
+      var size = data.length;
+
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0, true);
+      local.setUint16(8, 0, true);
+      local.setUint16(10, time, true);
+      local.setUint16(12, date, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, size, true);
+      local.setUint32(22, size, true);
+      local.setUint16(26, nameBytes.length, true);
+      local.setUint16(28, 0, true);
+
+      chunks.push(new Uint8Array(local.buffer), nameBytes, data);
+
+      var central = new DataView(new ArrayBuffer(46));
+      central.setUint32(0, 0x02014b50, true);
+      central.setUint16(4, 20, true);
+      central.setUint16(6, 20, true);
+      central.setUint16(8, 0, true);
+      central.setUint16(10, 0, true);
+      central.setUint16(12, time, true);
+      central.setUint16(14, date, true);
+      central.setUint32(16, crc, true);
+      central.setUint32(20, size, true);
+      central.setUint32(24, size, true);
+      central.setUint16(28, nameBytes.length, true);
+      central.setUint16(30, 0, true);
+      central.setUint16(32, 0, true);
+      central.setUint16(34, 0, true);
+      central.setUint16(36, 0, true);
+      central.setUint32(38, 0, true);
+      central.setUint32(42, offset, true);
+
+      centralChunks.push(new Uint8Array(central.buffer), nameBytes);
+
+      offset += 30 + nameBytes.length + size;
+    });
+
+    var centralSize = 0;
+    centralChunks.forEach(function (c) { centralSize += c.length; });
+
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(4, 0, true);
+    end.setUint16(6, 0, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, offset, true);
+    end.setUint16(20, 0, true);
+
+    var all = chunks.concat(centralChunks, [new Uint8Array(end.buffer)]);
+    var total = 0;
+    all.forEach(function (a) { total += a.length; });
+    var out = new Uint8Array(total);
+    var pos = 0;
+    all.forEach(function (a) { out.set(a, pos); pos += a.length; });
+    return out;
+  }
+
+  function buildSheetXml(headerA, headerB, rows) {
+    var lastRow = rows.length + 1;
+    var xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    xml += '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+    xml += '<dimension ref="A1:B' + lastRow + '"/>';
+    xml += '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+    xml += '<sheetFormatPr defaultRowHeight="14.4"/>';
+    xml += '<cols><col min="1" max="1" width="42" customWidth="1"/><col min="2" max="2" width="42" customWidth="1"/></cols>';
+    xml += '<sheetData>';
+
+    xml += '<row r="1" spans="1:2">';
+    xml += '<c r="A1" s="1" t="inlineStr"><is><t xml:space="preserve">' + escapeXml(headerA) + '</t></is></c>';
+    xml += '<c r="B1" s="1" t="inlineStr"><is><t xml:space="preserve">' + escapeXml(headerB) + '</t></is></c>';
+    xml += '</row>';
+
+    rows.forEach(function (row, i) {
+      var r = i + 2;
+      xml += '<row r="' + r + '" spans="1:2">';
+      xml += '<c r="A' + r + '" t="inlineStr"><is><t xml:space="preserve">' + escapeXml(row.sicas || "") + '</t></is></c>';
+      xml += '<c r="B' + r + '" t="inlineStr"><is><t xml:space="preserve">' + escapeXml(row.corregido || "") + '</t></is></c>';
+      xml += '</row>';
+    });
+
+    xml += '</sheetData></worksheet>';
+    return xml;
+  }
+
+  var CONTENT_TYPES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '</Types>';
+
+  var ROOT_RELS_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    '</Relationships>';
+
+  var WORKBOOK_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="Mapeo" sheetId="1" r:id="rId1"/></sheets>' +
+    '</workbook>';
+
+  var WORKBOOK_RELS_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>';
+
+  var STYLES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="2">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '</cellXfs>' +
+    '</styleSheet>';
+
+  function generateXlsx(headerA, headerB, rows) {
+    var enc = new TextEncoder();
+    var sheetXml = buildSheetXml(headerA, headerB, rows);
+    var files = [
+      { name: "[Content_Types].xml", data: enc.encode(CONTENT_TYPES_XML) },
+      { name: "_rels/.rels", data: enc.encode(ROOT_RELS_XML) },
+      { name: "xl/workbook.xml", data: enc.encode(WORKBOOK_XML) },
+      { name: "xl/_rels/workbook.xml.rels", data: enc.encode(WORKBOOK_RELS_XML) },
+      { name: "xl/styles.xml", data: enc.encode(STYLES_XML) },
+      { name: "xl/worksheets/sheet1.xml", data: enc.encode(sheetXml) }
+    ];
+    return buildZip(files);
+  }
+
+  // ---------- download ----------
+  document.getElementById("btnDownload").addEventListener("click", function () {
+    var rows = inputs.map(function (r) {
+      return { sicas: r.sicas, corregido: r.input.value.trim() };
+    });
+    var bytes = generateXlsx(HEADER_A, HEADER_B, rows);
+    var blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "Mapeo Vendedores Toluca.xlsx";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    showToast("Excel descargado. Envíalo por WhatsApp a quien te lo pidió.");
+  });
+})();
+</script>
